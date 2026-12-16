@@ -220,14 +220,14 @@
     cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;}
   .close-btn:active{transform:scale(.92);}
 
-  /* 直式提醒 */
-  @media (orientation:portrait){
+  /* 直式提醒：只有平板（寬度 ≥ 700px）直拿時才出現；手機直拿改用下方「手機直式版面」 */
+  .rotate-hint{display:none;}
+  @media (orientation:portrait) and (min-width:700px){
     .rotate-hint{position:fixed;inset:0;background:var(--brand);color:#fff;z-index:80;
       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;
       text-align:center;padding:2em;font-size:22px;font-weight:700;}
     .rotate-hint svg{width:70px;height:70px;animation:rot 2.5s ease-in-out infinite;}
   }
-  @media (orientation:landscape){ .rotate-hint{display:none;} }
   @keyframes rot{0%,45%{transform:rotate(0)}55%,100%{transform:rotate(90deg)}}
 
   /* 背景音樂開關鈕 */
@@ -241,6 +241,116 @@
   /* 故事頁（深底）：喇叭改淺色、對比明顯些；首頁與選單頁不受影響 */
   #story:not(.hidden) ~ .music-btn{background:rgba(255,255,255,.16);color:#f4ecd8;}
   #story:not(.hidden) ~ .music-btn svg{opacity:.85;}
+
+  /* =====================================================================
+     手機直式版面（直式且寬度 < 700px＝手機）
+     平板直拿仍顯示「請轉橫向」；橫式（平板、手機）維持上面原本的版面
+     ===================================================================== */
+  @media (orientation:portrait) and (max-width:699px){
+    /* 封面：由上往下 logo → 標題 → 開始探險 → 樹屋 */
+    .co-logo{right:auto;left:50%;transform:translateX(-50%);
+      top:calc(3.5% + env(safe-area-inset-top,0px));height:5%;}
+    .title{left:9%;width:82%;top:calc(10.5% + env(safe-area-inset-top,0px));}
+    .start-btn{left:50%;top:33%;font-size:20px;padding:.7em 2.3em;white-space:nowrap;}
+    .house-wrap{right:auto;left:50%;transform:translateX(-50%);bottom:-5%;height:56%;}
+    .balloons{left:auto;right:5%;top:20%;width:17%;}
+    .butterfly{left:12%;top:47%;width:9%;}
+    .c1{width:30%;top:46%;} .c2{width:42%;top:72%;} .c3{width:24%;top:19%;} .c4{width:40%;top:58%;}
+    /* 版權：放在開始探險正下方的天空處（放最下面會壓到樹幹上的角色） */
+    .copyright{left:50%;top:calc(33% + 50px);bottom:auto;font-size:10px;color:rgba(38,96,164,.6);}
+
+    /* 導覽介紹：字級依手機寬度，避開瀏海與下方提示 */
+    .seg{font-size:clamp(16px,4.6vw,20px);padding:14% 6% 20%;}
+    .seg .final-q{font-size:1.08em;}
+    .story-skip{top:calc(14px + env(safe-area-inset-top,0px));right:14px;font-size:13px;}
+    .story-hint{bottom:calc(10% + env(safe-area-inset-bottom,0px));}
+    .story-dots{bottom:calc(5% + env(safe-area-inset-bottom,0px));}
+
+    /* 選單：不顯示分區標籤（卡片保留四區顏色），每列兩張卡片、整組垂直置中；畫面不夠高時可上下滑 */
+    .topbar{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;}
+    .topbar .logo{height:34px;}
+    .topbar .ttl{font-size:16px;}
+    /* 下方留一條給喇叭，不壓到卡片和文字；清單捲動時底部淡出 */
+    .zones{display:flex;flex-direction:column;gap:clamp(16px,3.6vh,26px);
+      overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+      padding:16px 20px 24px 14px;margin-bottom:calc(44px + env(safe-area-inset-bottom,0px));
+      -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent);
+              mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent);}
+    .zone{flex:none;grid-template-columns:1fr 1fr;gap:16px;}
+    .zone:first-child{margin-top:auto;}
+    .zone:last-child{margin-bottom:auto;}
+    .zone-tag{display:none;}
+    .item{aspect-ratio:2.3 / 1;}
+    .item::after{inset:7px -7px -7px 7px;border-radius:14px;}
+    .item .card{border-radius:14px;padding:4px 6px;}
+    .item .card img{width:100%;height:100%;object-fit:cover;}   /* 裁掉按鈕圖上下留白，字放大 */
+    /* 圖的白色方角會蓋到圓角外框：外框改畫在圖的上層 */
+    .item .card::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inherit;
+      z-index:2;pointer-events:none;}
+    .item:active .card,.item.pressed .card{transform:translate(7px,7px);}
+
+    .close-btn{right:calc(14px + env(safe-area-inset-right,0px));}
+  }
+
+  /* 手機直拿且畫面夠長（≥ 600px）：選單改一行一張卡片，8 張平均分配填滿畫面；
+     卡片依高度放大圖（文字區撐滿卡片高度，多出的留白由卡片裁掉） */
+  @media (orientation:portrait) and (max-width:699px) and (min-height:600px){
+    .zones{gap:14px;padding:14px 20px 18px 14px;}
+    .zone{flex:1 1 0;min-height:0;max-height:210px;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:9px;}
+    .item{aspect-ratio:auto;}
+    .item::after{inset:5px -5px -5px 5px;}
+    .item .card{padding:3px 8px;}
+    .item .card img{width:auto;height:calc(100% / .52);max-height:none;max-width:calc(100% / .92);object-fit:contain;}
+    .item:active .card,.item.pressed .card{transform:translate(5px,5px);}
+  }
+
+  /* =====================================================================
+     手機橫拿（橫式且畫面高度 < 500px）
+     ===================================================================== */
+  @media (orientation:landscape) and (max-height:499px){
+    /* 選單：頂部列壓扁讓卡片變高；按鈕圖上下留白很多，
+       圖放大到「文字區」撐滿卡片高度，多出的留白由卡片裁掉 */
+    .topbar{padding:6px max(22px, env(safe-area-inset-right,0px)) 6px max(22px, env(safe-area-inset-left,0px));}
+    .topbar .logo{height:32px;}
+    .topbar .ttl{font-size:15px;}
+    .zones{gap:8px;padding:10px max(62px, calc(env(safe-area-inset-right,0px) + 14px)) 12px max(62px, calc(env(safe-area-inset-left,0px) + 14px));}
+    .zone{grid-template-columns:1fr 1fr;gap:16px;}
+    .zone-tag{display:none;}   /* 手機不顯示分區標籤，卡片保留四區顏色 */
+    .item::after{inset:6px -6px -6px 6px;border-radius:14px;}
+    .item .card{border-radius:14px;padding:3px 8px;}
+    .item .card img{height:calc(100% / .54);width:auto;max-height:none;max-width:calc(100% / .92);}
+    /* 圖放大後白底會蓋住彩色外框：外框改畫在圖的上層 */
+    .item .card::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inherit;
+      z-index:2;pointer-events:none;}
+    .item:active .card,.item.pressed .card{transform:translate(6px,6px);}
+
+    /* 導覽介紹：字級依畫面高度、行距收緊，避免四行那段壓到「輕觸畫面繼續」 */
+    .seg{font-size:clamp(16px,5vh,20px);line-height:1.75;padding:5% 9% 15%;}
+    .seg .lead{margin-bottom:.4em;}
+    .seg .lines span{margin:.2em 0;}
+    .seg .final-q{margin-top:.5em;}
+  }
+
+  /* 手機（直拿、橫拿）：喇叭只留符號、拿掉圓形底；可點範圍仍 40px */
+  @media (orientation:portrait) and (max-width:699px), (orientation:landscape) and (max-height:499px){
+    .music-btn,#story:not(.hidden) ~ .music-btn{background:transparent;box-shadow:none;
+      -webkit-backdrop-filter:none;backdrop-filter:none;}
+    .music-btn{width:40px;height:40px;left:calc(6px + env(safe-area-inset-left,0px));
+      bottom:calc(6px + env(safe-area-inset-bottom,0px));}
+    .music-btn svg{width:26px;height:26px;opacity:.75;
+      filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.7));}
+    #story:not(.hidden) ~ .music-btn svg{opacity:.7;filter:none;}
+  }
+
+  /* 手機看影片：播放框固定 16:9 置中（跟一般 YouTube 一樣上下或左右黑邊）
+     原本撐滿整個直式螢幕，iPhone 播放前的 YouTube 封面圖會被放大、左右裁掉，標題列也壓到 ✕ */
+  @media (orientation:portrait) and (max-width:699px){
+    #player .frame{width:100%;height:auto;aspect-ratio:16/9;}
+  }
+  @media (orientation:landscape) and (max-height:499px){
+    #player .frame{width:auto;height:100%;max-width:100%;aspect-ratio:16/9;}
+    #player .close-btn{right:max(16px,env(safe-area-inset-right,0px));}
+  }
 </style>
 </head>
 <body>
@@ -399,6 +509,7 @@ buildMenu();
 
 /* 選單頁點 logo 回首頁 */
 function goHome(){
+  disarmIdle();
   document.getElementById('menu').classList.add('hidden');
   const st=document.getElementById('story');
   st.classList.add('hidden');
@@ -472,9 +583,28 @@ function goMenu(){
   story.classList.add('hidden');
   story.querySelectorAll('.seg').forEach(s => s.classList.remove('show'));  /* 清掉透明攔截層 */
   document.getElementById('menu').classList.remove('hidden');
+  armIdle();
 }
 
+/* 選單頁閒置偵測：30 秒沒人點就自動回首頁（播放影片時暫停計時，不會中途跳走）
+   只給展場平板用；手機（螢幕短邊 < 700px）是個人自己看，不觸發 */
+const IDLE_MS = 30000;
+const IS_PHONE = Math.min(screen.width, screen.height) < 700;
+let idleTimer = null;
+function idleAllowed(){
+  return document.getElementById('cover').classList.contains('hidden')
+      && document.getElementById('player').classList.contains('hidden');
+}
+function armIdle(){
+  clearTimeout(idleTimer);
+  if(IS_PHONE) return;
+  if(idleAllowed()) idleTimer = setTimeout(goHome, IDLE_MS);
+}
+function disarmIdle(){ clearTimeout(idleTimer); }
+document.addEventListener('pointerdown', armIdle, {passive:true});
+
 function openPlayer(key, id, title){
+  disarmIdle();   /* 播放中不觸發閒置回首頁 */
   setDuck(true);   /* 影片播放時背景音樂淡出 */
   const frame = document.getElementById('frame');
   if(VIDEO_MODE === 'local'){
@@ -492,6 +622,7 @@ function closePlayer(){
   document.getElementById('player').classList.add('hidden');
   document.getElementById('frame').innerHTML = '';   /* 停止影片/聲音 */
   setDuck(false);   /* 影片關閉，背景音樂淡回 */
+  armIdle();   /* 回到選單頁，重新開始倒數 */
 }
 
 /* =====================================================================
