@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數感實驗室｜影音作品集</title>
+<meta name="claude:search" content="數感實驗室的影音作品集網頁，展示人物專訪、專業知識、趣味生活科普與短影音四類共六支影片。每支影片以縮圖卡片呈現，點擊連到 YouTube 或 Instagram 觀看。綠色與蜜桃色的品牌配色，類似作品展示頁或影片 portfolio。">
+<meta name="description" content="數感實驗室影音作品集：人物專訪、專業知識、趣味生活科普與短影音。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    color-scheme:light;
+    --green:#399c39; --green-deep:#005b4c; --green-soft:#ebf5eb;
+    --coral:#f16064; --orange:#ffa741; --peach:#fde8d0; --yellow:#fae77d; --mint:#a2e4df;
+    --ink:#2b2b2b; --ink-2:#555; --muted:#777; --line:#e5e6eb;
+    --bg:#ffffff; --bg-soft:#f7f7f7;
+    --radius:20px;
+    --shadow:0 2px 4px rgba(0,60,40,.05), 0 14px 34px -12px rgba(0,60,40,.18);
+    --en:"Nunito","Noto Sans TC",sans-serif;
+    --tc:"Noto Sans TC","Nunito",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color-scheme:light;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:var(--tc);line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* 頁首 */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+  .top .logo{height:46px;width:auto;display:block}
+  .top nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .top nav a{font-size:14.5px;font-weight:700;text-decoration:none;color:var(--ink-2);padding:7px 14px;border-radius:30px;transition:background .15s,color .15s}
+  .top nav a:hover{background:var(--green-soft);color:var(--green-deep)}
+
+  /* 主視覺 */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--green-soft) 100%);padding:88px 0 96px}
+  .hero .eyebrow{font-family:var(--en);font-weight:900;letter-spacing:.16em;color:var(--green);font-size:14px;margin:0 0 18px}
+  .hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.18;font-weight:900;margin:0 0 22px;color:var(--green-deep);letter-spacing:.01em}
+  .hero h1 .hl{position:relative;white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:.36em;background:var(--yellow);border-radius:8px;z-index:-1}
+  .hero .lead{font-size:clamp(16px,1.9vw,19px);color:var(--ink-2);max-width:620px;margin:0 0 34px}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;padding:10px 18px;border-radius:30px;background:#fff;border:2px solid var(--green);color:var(--green-deep);transition:transform .15s,background .15s}
+  .chip:hover{transform:translateY(-2px);background:var(--green);color:#fff}
+  .chip .n{font-family:var(--en);font-weight:900;font-size:13px;background:var(--peach);color:var(--green-deep);border-radius:20px;padding:0 8px;line-height:22px}
+  .chip:hover .n{background:#fff}
+  .hero-inner{position:relative;z-index:2}
+  .deco{position:absolute;z-index:1;pointer-events:none}
+  .deco.plus{right:6%;top:64px;width:150px;opacity:.9}
+  .deco.dots{right:20%;bottom:46px;width:96px}
+  .deco.ring{right:-60px;bottom:-80px;width:300px}
+  .slogan{display:inline-block;margin-top:40px;font-weight:900;font-size:15px;color:var(--green-deep);background:#fff;border-radius:16px;padding:12px 20px;box-shadow:var(--shadow)}
+  .slogan b{color:var(--coral)}
+
+  /* 區塊 */
+  section.cat{padding:92px 0 20px;scroll-margin-top:70px}
+  .cat-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:34px}
+  .cat-no{grid-row:1 / span 2;font-family:var(--en);font-weight:900;font-size:78px;line-height:.85;color:var(--peach);-webkit-text-stroke:2px var(--orange)}
+  .cat-en{font-family:var(--en);font-weight:900;letter-spacing:.16em;font-size:13px;color:var(--green)}
+  .cat-head h2{margin:0;font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.25;color:var(--green-deep)}
+  .cat-desc{grid-column:2;margin:6px 0 0;color:var(--ink-2);font-size:16.5px;max-width:720px}
+
+  .grid{display:grid;gap:28px}
+  .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.one{grid-template-columns:minmax(0,1fr)}
+
+  /* 橫式影片卡 */
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,60,40,.06),0 22px 44px -14px rgba(0,60,40,.28)}
+  .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0;cursor:pointer;background:var(--green-soft);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .card:hover .thumb img{transform:scale(1.035)}
+  .play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(0,0,0,.25);display:grid;place-items:center;transition:transform .2s,background .2s}
+  .play svg{width:28px;height:28px;margin-left:5px;fill:var(--green)}
+  .thumb:hover .play{transform:scale(1.08);background:var(--green)}
+  .thumb:hover .play svg{fill:#fff}
+  .thumb:focus-visible{outline:4px solid var(--orange);outline-offset:-4px}
+  .card-body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:13px;font-weight:700;padding:3px 12px;border-radius:20px;background:var(--green-soft);color:var(--green-deep)}
+  .tag.series{background:var(--peach);color:#8a4a12}
+  .card h3{margin:0;font-size:19px;line-height:1.5;font-weight:700;color:var(--ink)}
+  .card .note{margin:0;color:var(--ink-2);font-size:15px}
+  .card .go{margin-top:auto;padding-top:6px;font-size:14.5px;font-weight:700;color:var(--green);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .card .go:hover{color:var(--green-deep);text-decoration:underline;text-underline-offset:4px}
+
+  /* 單支大卡（並排） */
+  .card.wide{flex-direction:row}
+  .card.wide .thumb{width:58%;flex:none;aspect-ratio:16/9}
+  .card.wide .card-body{padding:30px 34px;justify-content:center}
+  .card.wide h3{font-size:22px}
+
+  /* 直式短影音 */
+  .shorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .short{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:26px;align-items:center;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+  .short:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,60,40,.06),0 22px 44px -14px rgba(0,60,40,.28)}
+  .phone{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:18px 16px;color:#fff}
+  .phone.p1{background:linear-gradient(160deg,#4cb04c 0%,var(--green-deep) 100%)}
+  .phone.p2{background:linear-gradient(160deg,#ff8a6a 0%,var(--coral) 45%,#b8324a 100%)}
+  .phone .ph-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.08em}
+  .phone .ph-top svg{width:20px;height:20px}
+  .phone .ph-title{margin-top:auto;margin-bottom:8px;font-weight:900;font-size:21px;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .phone .ph-bot{font-size:12.5px;font-weight:700;opacity:.9;display:flex;align-items:center;gap:6px}
+  .phone .ph-play{position:absolute;left:50%;top:36%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center}
+  .phone .ph-play svg{width:22px;height:22px;margin-left:4px;fill:#fff}
+  .phone .shape{position:absolute;opacity:.18}
+  .short .card-body{padding:0}
+  .short h3{margin:0 0 4px;font-size:19px;line-height:1.5;font-weight:700}
+
+  /* 頁尾 */
+  footer{margin-top:100px;background:var(--green-deep);color:#e8f3ee;padding:56px 0 44px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  footer .f-brand{font-weight:900;font-size:22px;color:#fff;margin:0 0 6px}
+  footer .f-brand span{font-family:var(--en);font-weight:800;font-size:15px;margin-left:8px;opacity:.75}
+  footer p{margin:0;max-width:520px;font-size:15px;opacity:.9}
+  footer .links{display:flex;flex-wrap:wrap;gap:10px}
+  footer .links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;background:rgba(255,255,255,.1);padding:10px 16px;border-radius:30px;transition:background .15s}
+  footer .links a:hover{background:rgba(255,255,255,.22)}
+  footer .links svg{width:18px;height:18px;fill:currentColor}
+  footer .copy{width:100%;margin-top:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;opacity:.7}
+
+
+  @media (max-width:980px){
+    .grid.two,.shorts{grid-template-columns:minmax(0,1fr)}
+    .card.wide{flex-direction:column}
+    .card.wide .thumb{width:100%}
+    .card.wide .card-body{padding:22px 26px 26px}
+    .deco.plus{width:100px;top:40px;right:4%}
+    .deco.dots{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .top .wrap{height:64px}
+    .top .logo{height:36px}
+    .top nav{display:none}
+    .hero{padding:56px 0 64px}
+    .deco.plus{width:70px;opacity:.6}
+    .deco.ring{width:200px;right:-70px;bottom:-70px}
+    section.cat{padding:64px 0 10px}
+    .cat-no{font-size:54px}
+    .cat-head{grid-template-columns:auto 1fr;gap:4px 14px}
+    .cat-desc{grid-column:1 / -1}
+    .short{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:14px}
+    .phone{padding:12px 10px;border-radius:16px}
+    .phone .ph-title{font-size:15px}
+    .card-body{padding:18px 18px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="https://numeracylab.com/" target="_blank" rel="noopener" aria-label="數感實驗室官網"><svg class="logo" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="數感實驗室" viewBox="0 0 255.199 72.842"> <g id="Group_8897" data-name="Group 8897" transform="translate(2961.699 18364.342)"> <path id="Union_157" data-name="Union 157" d="M14.1,61.2H12.84V46.557H0V25.283H12.84V10.637H14.1a11.2,11.2,0,1,1,20.017,7.454v7.192h12.84V46.557H34.115v7.194A11.2,11.2,0,1,1,14.1,61.2Z" transform="translate(-2950.562 -18363.842)" fill="#fde8d0" stroke="rgba(0,0,0,0)" stroke-miterlimit="10" stroke-width="1"></path> <path id="Union_160" data-name="Union 160" d="M38.241,54.082h0L3.281,19.121a11.2,11.2,0,1,1,15.84-15.84l34.96,34.96h0a11.2,11.2,0,1,1-15.839,15.84Zm-34.961,0a11.2,11.2,0,1,1,7.92,3.28A11.2,11.2,0,0,1,3.281,54.082ZM38.24,19.121A11.2,11.2,0,1,1,46.16,22.4,11.2,11.2,0,0,1,38.24,19.121Z" transform="translate(-2953.959 -18356.602)" fill="#389d38" stroke="rgba(0,0,0,0)" stroke-miterlimit="10" stroke-width="1"></path> <path id="Union_159" data-name="Union 159" d="M49.441,11.2a11.2,11.2,0,1,1,11.2,11.2A11.2,11.2,0,0,1,49.441,11.2ZM0,11.2A11.2,11.2,0,1,1,11.2,22.4,11.2,11.2,0,0,1,0,11.2Z" transform="translate(-2961.199 -18339.123)" fill="#fde8d0" stroke="rgba(0,0,0,0)" stroke-miterlimit="10" stroke-width="1"></path> </g> <path id="Union_156" data-name="Union 156" d="M99.852,55.117a6.084,6.084,0,0,1-3.485-3.441A7.006,7.006,0,0,1,95.874,49a6.8,6.8,0,0,1,.519-2.71,6.043,6.043,0,0,1,1.429-2.056,6.377,6.377,0,0,1,2.146-1.306,7.658,7.658,0,0,1,2.683-.459,7.336,7.336,0,0,1,1.252.115,6.364,6.364,0,0,1,1.252.353,6.077,6.077,0,0,1,1.13.591,3.6,3.6,0,0,1,.9.847l-1.692,1.341a2.846,2.846,0,0,0-1.289-.978,4.322,4.322,0,0,0-3.318.043,4.134,4.134,0,0,0-1.368.971,4.3,4.3,0,0,0-.883,1.446,5.158,5.158,0,0,0-.309,1.8,5.572,5.572,0,0,0,.3,1.87,4.2,4.2,0,0,0,.857,1.456,3.814,3.814,0,0,0,1.331.944,4.377,4.377,0,0,0,1.748.336,3.863,3.863,0,0,0,1.781-.4,3.5,3.5,0,0,0,1.255-1.05l1.782,1.253a5.7,5.7,0,0,1-2.03,1.615,6.444,6.444,0,0,1-2.807.573A7.271,7.271,0,0,1,99.852,55.117ZM22,55.256a4.76,4.76,0,0,1-1.6-.979,4.4,4.4,0,0,1-1.059-1.544,5.261,5.261,0,0,1-.379-2.038V42.789H21.19v7.817a4.254,4.254,0,0,0,.14,1.086,2.66,2.66,0,0,0,.469.961,2.4,2.4,0,0,0,.864.688,3.487,3.487,0,0,0,2.665,0,2.419,2.419,0,0,0,.865-.688,2.672,2.672,0,0,0,.467-.961,4.3,4.3,0,0,0,.141-1.086V42.789h2.223v7.906a5.133,5.133,0,0,1-.388,2.038,4.57,4.57,0,0,1-1.059,1.544,4.655,4.655,0,0,1-1.588.979,5.939,5.939,0,0,1-3.988,0Zm137.543.027V42.789h4.871a5.886,5.886,0,0,1,1.4.167,3.569,3.569,0,0,1,1.226.547,2.82,2.82,0,0,1,1.209,2.426,2.56,2.56,0,0,1-.6,1.748,3.328,3.328,0,0,1-1.569.987V48.7a3.282,3.282,0,0,1,1.94.918,2.741,2.741,0,0,1,.759,2.029,3.366,3.366,0,0,1-.406,1.721,3.251,3.251,0,0,1-1.067,1.12,4.563,4.563,0,0,1-1.518.608,8.148,8.148,0,0,1-1.737.186Zm2.225-1.871h1.993a7.374,7.374,0,0,0,.919-.061,3.031,3.031,0,0,0,.908-.256,1.8,1.8,0,0,0,.689-.565,1.63,1.63,0,0,0,.273-.988,1.452,1.452,0,0,0-.671-1.376,4.153,4.153,0,0,0-2.029-.389H161.77Zm0-5.541h1.976a2.775,2.775,0,0,0,1.695-.441,1.481,1.481,0,0,0,.581-1.254,1.278,1.278,0,0,0-.6-1.2,3.817,3.817,0,0,0-1.872-.354H161.77Zm-8.912,7.412-1.164-2.859h-5.418l-1.13,2.859h-2.489l5.437-12.495h1.922L155.4,55.283Zm-5.823-4.765h3.883l-1.924-5.082Zm-32.563,4.765V49.865l-4.694-7.077h2.717l3.142,5.259,3.176-5.259h2.578L116.7,49.865v5.418Zm-24.371,0-1.163-2.859H83.519l-1.13,2.859H79.9l5.437-12.495h1.922l5.384,12.495Zm-5.823-4.765H88.16l-1.924-5.082Zm-10.13,4.765-2.894-5.295H69.631v5.295H67.406V42.789h4.342a7.791,7.791,0,0,1,1.713.185,4.419,4.419,0,0,1,1.473.608,3.183,3.183,0,0,1,1.033,1.111,3.385,3.385,0,0,1,.387,1.678,3.192,3.192,0,0,1-.767,2.214,3.87,3.87,0,0,1-2.092,1.156l3.336,5.542Zm-4.517-7.113h1.818a6.52,6.52,0,0,0,.952-.07,2.739,2.739,0,0,0,.856-.265,1.658,1.658,0,0,0,.626-.556,1.6,1.6,0,0,0,.247-.927,1.42,1.42,0,0,0-.229-.838,1.694,1.694,0,0,0-.582-.52,2.419,2.419,0,0,0-.8-.266,5.679,5.679,0,0,0-.874-.069H69.631Zm62.615,7.112V42.788h2.224V53.306h5.311v1.976Zm-78.516,0V42.788h8.276v1.941H55.954v3.177H61.69v1.87H55.954v3.53h6.371v1.976Zm-7.87,0V45.241h-.036L42.031,55.283H40.478L36.736,45.241H36.7V55.283H34.583V42.788h3.477l3.247,8.878h.053l3.212-8.878h3.495V55.283Zm-35.277,0-5.93-9.653H4.619v9.653H2.394V42.788H5.342l5.806,9.354h.037V42.788h2.222V55.283Zm76.5-28.37.954-1.49a103.052,103.052,0,0,1,10.521,1.429l-.954,1.885A103.286,103.286,0,0,0,87.088,26.913Zm37.106.4a12.512,12.512,0,0,0,4.323-7.483l1.726.456a15.147,15.147,0,0,1-.564,2.494A29.083,29.083,0,0,1,134,26.762L132.6,28.4a29.33,29.33,0,0,0-3.637-3.924,15.268,15.268,0,0,1-3.188,4.2Zm-7.6-.092a12.148,12.148,0,0,0,4.2-7.391l1.759.426a10.362,10.362,0,0,1-.445,2.1,20.823,20.823,0,0,1,2.713,2.585l-1.373,1.582a22.741,22.741,0,0,0-2-2.4,14.842,14.842,0,0,1-3.248,4.471ZM15.735,26.731a21.5,21.5,0,0,0,4.95-5.261,16.966,16.966,0,0,1-.835-1.763,30.311,30.311,0,0,1-1.818-7.664,18.687,18.687,0,0,1-1.492,2.4l-1.458-1.825Q18.3,8.393,19.519.3L21.7.455q-.451,2.464-1.013,4.592h7.122v2.22h-1.76V9.76a23.864,23.864,0,0,1-2.891,11.8A26.56,26.56,0,0,0,27.9,26.853l-1.607,1.7a33.618,33.618,0,0,1-4.353-5.018,25.308,25.308,0,0,1-4.709,5.049ZM19.519,8.666a34.223,34.223,0,0,0,2.209,10.279q.089.213.178.4a21.261,21.261,0,0,0,2.115-9.58V7.267H20C19.84,7.753,19.681,8.221,19.519,8.666ZM8.821,26.4a3.1,3.1,0,0,0-.356.213,17.5,17.5,0,0,1-7.93,1.915L0,26.457a16.709,16.709,0,0,0,6.439-1q-2.09-.791-4.2-1.46a25.5,25.5,0,0,0,1.76-2.4H.178V19.828H5.036a20.783,20.783,0,0,0,.924-1.885H.954V12.468h5.93V10.947h-5.4V7.42H.059V5.777H1.489V2.1h5.4V.455H8.969V2.1h5.4v3.68h1.877V7.42H14.365v3.527h-5.4v1.521h5.963v5.475H8.253c-.337.669-.682,1.3-1.042,1.885h8.706v1.763H12.992a15.075,15.075,0,0,1-2.413,3.345q2.144.822,4.29,1.733l-1.161,1.886Q11.3,27.4,8.821,26.4ZM5.036,23.052q1.728.547,3.488,1.155a11.715,11.715,0,0,0,2.294-2.615H6.108C5.752,22.1,5.392,22.586,5.036,23.052ZM8.969,16.3H12.9V14.11H8.969Zm-5.99,0h3.9V14.11H2.98Zm5.99-7h3.4V7.42h-3.4Zm-5.485,0h3.4V7.42h-3.4ZM8.969,5.777h3.4V3.739h-3.4Zm-5.485,0h3.4V3.739h-3.4ZM70.723,26.64a70.2,70.2,0,0,0,10.551-1.43l.894,1.672A68.06,68.06,0,0,1,71.35,28.555Zm40.534,1.734-.535-2.129h2.085a2.413,2.413,0,0,0,1.611-.426,2.03,2.03,0,0,0,.564-1.369q.119-1.064.119-3.922V17.365h-8.195V1.52H116.92V3.375h-3.455v2.89h3.01V8.059h-3.01v2.767h3.01V12.62h-3.01v2.89h3.514v5.352a41.136,41.136,0,0,1-.178,4.714,2.918,2.918,0,0,1-1.013,2.129,4.461,4.461,0,0,1-2.8.669ZM108.845,15.51h2.772V12.62h-2.772Zm0-4.684h2.772V8.059h-2.772Zm0-4.562h2.772V3.375h-2.772ZM56.031,21.621q-.267-1.033-.475-2.19-.9.67-1.907,1.308l-1.433-1.795a24.219,24.219,0,0,0,2.921-2.037,90.123,90.123,0,0,1-.687-11.375H40.027v4.5A19.484,19.484,0,0,1,37.314,20.07L35.5,18.762a16.781,16.781,0,0,0,2.386-8.728V3.556H54.451V.454H56.6v3.1h6.2V5.532H56.6q.059,5.628.445,9.611A18.018,18.018,0,0,0,61.1,8.513l1.845.821A20.206,20.206,0,0,1,57.4,17.88q.208,1.339.445,2.4,1.251,5.354,2.356,5.353.861,0,1.667-4.714l1.64,1.581q-1.193,5.84-3.307,5.839Q57.672,28.342,56.031,21.621ZM44.112,28.13q-2.445,0-2.445-2.707V20.739h2.146v4.532a.705.705,0,0,0,.8.79h3.577a.864.864,0,0,0,.984-.973V22.9l1.966.548v1.976q0,2.707-2.445,2.707Zm61.664-.455q.5-4.865.8-8.181l1.194.06q-.271,4.167-.716,8.242Zm-68.937-.489a30.035,30.035,0,0,0,1.64-6.021l1.938.3a29.031,29.031,0,0,1-1.552,6.143Zm104.911.152v-2.19h12.279v-3.5H143.357V19.614h10.672V16.025q-4.741.182-9,.487l-.416-2.038a14.013,14.013,0,0,0,3.755-2.281q1.223-.973,2.354-1.977H145.95v-2.1h18.659v2.1H153.7a51.186,51.186,0,0,1-5.155,4.107q5.931-.244,13.115-.426-1.1-1.034-2.445-2.129l1.61-1.156a56.211,56.211,0,0,1,6.439,5.9l-1.819,1.307a26.891,26.891,0,0,0-1.818-2.038q-3.816.062-7.362.153v3.679h10.91v2.038h-10.91v3.5h12.458v2.19ZM51.59,21.287l1.877-.427a40.5,40.5,0,0,1,2.059,5.749L53.5,27A29.2,29.2,0,0,0,51.59,21.287Zm56.955-1.823,1.076-.091q.238,3.741.356,7.451l-1.161.06Q108.7,22.475,108.545,19.463ZM74.3,24.906V14.474H94.836V24.906Zm2.174-1.521H92.661V21.9H76.475Zm0-2.92H92.661v-1.52H76.475Zm0-2.95H92.661v-1.52H76.475Zm34.159,1.736,1.043-.183q.386,2.859.715,5.687l-1.165.121Q110.9,21.532,110.633,19.251Zm2.174-.183.895-.243q.5,2.311.924,4.622l-1.043.182Q113.162,20.924,112.808,19.068Zm-68.221.668L46.2,18.7A25.212,25.212,0,0,1,48.821,21.9l-1.73,1.033A19.988,19.988,0,0,0,44.587,19.736Zm81.811-.212V11.5h6.052v8.028Zm1.729-1.976h2.594V13.472h-2.594Zm-9.744,1.976V11.5h6.107v8.028Zm1.729-1.976h2.653V13.472h-2.653Zm-77.877.516V11.554h9.626v6.509ZM44.2,16.238h5.693V13.379H44.2Zm31.472-3.01V10.094h-4.8V8.422h4.8V5.412H93.4v3.01h4.828v1.672H93.4v3.133Zm9.983-1.52h5.6V10.1h-5.6Zm-7.838,0H83.6V10.094H77.818Zm7.838-3.285h5.6V6.932h-5.6Zm-7.838,0H83.6V6.932H77.818ZM165.712,9.76v-4.2H144.64v4.2h-2.207V3.4h11.744Q153.94,2.1,153.521.636l2.208-.183q.356,1.521.594,2.95h11.593V9.76ZM41.666,9.578V7.692H52.606V9.578Zm75.1-2.1A23.091,23.091,0,0,0,125.147,0L127.2.638q-.327.487-.683.973a30.834,30.834,0,0,0,7.57,5.474l-1.283,1.886a29.254,29.254,0,0,1-2.713-1.733V9.093h-9.329V7.482A24.807,24.807,0,0,1,118.2,9.214Zm4.442-.336h8.761a30.234,30.234,0,0,1-4.621-4.014A29.039,29.039,0,0,1,121.214,7.146ZM95.252,7.053V4.012H73.8v2.95H71.618V2.248H83.363A15.581,15.581,0,0,0,82.884.18L85.062.028a16.662,16.662,0,0,1,.475,2.22H97.43V7.053ZM57.969,1.245,59.46.333a19.665,19.665,0,0,1,2.116,2.189l-1.611,1A15.272,15.272,0,0,0,57.969,1.245Z" transform="translate(85.924 8.117)" fill="#4c4948" stroke="rgba(0,0,0,0)" stroke-miterlimit="10" stroke-width="1"></path> </svg></a>
+    <nav aria-label="作品分類">
+      <a href="#interview">人物專訪</a>
+      <a href="#knowledge">專業知識</a>
+      <a href="#everyday">趣味生活科普</a>
+      <a href="#shorts">短影音</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="deco plus" viewBox="0 0 120 120" aria-hidden="true"><path d="M48 8h24v40h40v24H72v40H48V72H8V48h40z" fill="#fde8d0"/><circle cx="60" cy="60" r="10" fill="#399c39"/></svg>
+  <svg class="deco dots" viewBox="0 0 96 96" aria-hidden="true"><g fill="#ffa741"><circle cx="12" cy="12" r="7"/><circle cx="48" cy="12" r="7"/><circle cx="84" cy="12" r="7"/><circle cx="12" cy="48" r="7"/><circle cx="48" cy="48" r="7"/><circle cx="84" cy="48" r="7"/><circle cx="12" cy="84" r="7"/><circle cx="48" cy="84" r="7"/><circle cx="84" cy="84" r="7"/></g></svg>
+  <svg class="deco ring" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="none" stroke="#fae77d" stroke-width="44"/></svg>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">VIDEO PORTFOLIO</p>
+    <h1>數感實驗室<br><span class="hl">影音作品集</span></h1>
+    <p class="lead">從深度人物專訪、知識講解、生活實驗到一分鐘內的直式短片，以下 6 支作品呈現我們拍攝與製作不同風格影片的能力。</p>
+    <div class="chips">
+      <a class="chip" href="#interview">人物專訪 <span class="n">2</span></a>
+      <a class="chip" href="#knowledge">專業知識 <span class="n">1</span></a>
+      <a class="chip" href="#everyday">趣味生活科普 <span class="n">1</span></a>
+      <a class="chip" href="#shorts">短影音 <span class="n">2</span></a>
+    </div>
+    <div class="slogan">把數學變 <b>好用、好學、好玩</b>！</div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="cat" id="interview">
+    <div class="cat-head">
+      <div class="cat-no" aria-hidden="true">01</div>
+      <div class="cat-en">INTERVIEW</div>
+      <h2>人物專訪</h2>
+      <p class="cat-desc">「數感沙龍」系列邀請科技業與學界的受訪者，以對談方式分享職涯選擇與研究歷程。</p>
+    </div>
+    <div class="grid two">
+      <article class="card">
+        <a class="thumb" href="https://youtu.be/snp8GRzQ8XY" target="_blank" rel="noopener" aria-label="在 YouTube 觀看：堅持所愛，在AI浪潮站穩腳步！專訪NVIDIA解決方案架構師陳映嘉">
+          <img src="thumbs/snp8GRzQ8XY.jpg" alt="影片縮圖：專訪 NVIDIA 解決方案架構師陳映嘉" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
+        </a>
+        <div class="card-body">
+          <div class="tags"><span class="tag series">數感沙龍</span><span class="tag">YouTube</span></div>
+          <h3>堅持所愛，在AI浪潮站穩腳步！專訪NVIDIA解決方案架構師──陳映嘉</h3>
+          <p class="note">專訪 NVIDIA 解決方案架構師，談在 AI 浪潮中堅持所愛、站穩腳步。</p>
+          <a class="go" href="https://youtu.be/snp8GRzQ8XY" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="thumb" href="https://youtu.be/nKyeZAKk4TY" target="_blank" rel="noopener" aria-label="在 YouTube 觀看：從社團經驗中找到生涯研究目標，專訪清大資工系胡敏君教授">
+          <img src="thumbs/nKyeZAKk4TY.jpg" alt="影片縮圖：專訪清大資工系胡敏君教授" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
+        </a>
+        <div class="card-body">
+          <div class="tags"><span class="tag series">數感沙龍</span><span class="tag">女性科學家</span><span class="tag">YouTube</span></div>
+          <h3>從社團經驗中找到生涯研究目標──專訪清大資工系胡敏君教授</h3>
+          <p class="note">專訪清華大學資工系教授，從社團經驗談到如何找到自己的研究目標。</p>
+          <a class="go" href="https://youtu.be/nKyeZAKk4TY" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" id="knowledge">
+    <div class="cat-head">
+      <div class="cat-no" aria-hidden="true">02</div>
+      <div class="cat-en">KNOWLEDGE</div>
+      <h2>專業知識</h2>
+      <p class="cat-desc">把新聞裡常見卻容易誤解的數字講清楚，用數學說明它真正的意思。</p>
+    </div>
+    <div class="grid one">
+      <article class="card wide">
+        <a class="thumb" href="https://youtu.be/MXWhSdSe94w" target="_blank" rel="noopener" aria-label="在 YouTube 觀看：疫苗保護力95%？疫苗究竟多有效？">
+          <img src="thumbs/MXWhSdSe94w.jpg" alt="影片縮圖：疫苗保護力 95%？" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
+        </a>
+        <div class="card-body">
+          <div class="tags"><span class="tag series">數感沙龍</span><span class="tag">YouTube</span></div>
+          <h3>疫苗保護力 95%？疫苗究竟多有效？談「疫苗保護力」！</h3>
+          <p class="note">「保護力 95%」到底代表什麼？從數字出發，解釋疫苗保護力的意思。</p>
+          <a class="go" href="https://youtu.be/MXWhSdSe94w" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" id="everyday">
+    <div class="cat-head">
+      <div class="cat-no" aria-hidden="true">03</div>
+      <div class="cat-en">EVERYDAY SCIENCE</div>
+      <h2>趣味生活科普</h2>
+      <p class="cat-desc">從生活中的遊戲出發，動手做實驗，拆解背後的數學原理。</p>
+    </div>
+    <div class="grid one">
+      <article class="card wide">
+        <a class="thumb" href="https://youtu.be/Pi-95P1JDmU" target="_blank" rel="noopener" aria-label="在 YouTube 觀看：彈珠台怎麼玩最贏？">
+          <img src="thumbs/Pi-95P1JDmU.jpg" alt="影片縮圖：彈珠台怎麼玩最贏？" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
+        </a>
+        <div class="card-body">
+          <div class="tags"><span class="tag">自製彈珠台</span><span class="tag">常態分佈</span><span class="tag">YouTube</span></div>
+          <h3>彈珠台怎麼玩最贏？這一招提高中獎機率！關鍵秘密竟在沙琪瑪？</h3>
+          <p class="note">自製彈珠台，從彈珠落點帶出常態分佈與鐘形曲線。</p>
+          <a class="go" href="https://youtu.be/Pi-95P1JDmU" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cat" id="shorts">
+    <div class="cat-head">
+      <div class="cat-no" aria-hidden="true">04</div>
+      <div class="cat-en">SHORTS</div>
+      <h2>短影音</h2>
+      <p class="cat-desc">直式短片，結合流行文化、時事與活動紀錄，在短時間內傳達一個重點。</p>
+    </div>
+    <div class="shorts">
+      <a class="short" href="https://www.instagram.com/reel/Dd1IrNME8vB/" target="_blank" rel="noopener">
+        <div class="phone p1" aria-hidden="true">
+          <svg class="shape" viewBox="0 0 100 100" style="width:150px;right:-40px;top:70px"><path d="M10 90L50 10L90 90z" fill="#fff"/></svg>
+          <div class="ph-top"><span>REELS</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></div>
+          <div class="ph-play"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></div>
+          <div class="ph-title">看JOJO<br>學數學</div>
+          <div class="ph-bot">@numeracylabtw</div>
+        </div>
+        <div class="card-body">
+          <div class="tags"><span class="tag">流行文化 × 數學</span><span class="tag">Instagram</span></div>
+          <h3>看JOJO學數學，吉良吉影的相似三角形測距法！</h3>
+          <p class="note">用動漫《JOJO的奇妙冒險》的經典場景，講解相似三角形如何估算距離。</p>
+          <span class="go">在 Instagram 觀看 ↗</span>
+        </div>
+      </a>
+      <a class="short" href="https://www.instagram.com/reel/DSSIhVakgjJ/" target="_blank" rel="noopener">
+        <div class="phone p2" aria-hidden="true">
+          <svg class="shape" viewBox="0 0 100 100" style="width:140px;left:-40px;top:90px"><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="16"/></svg>
+          <div class="ph-top"><span>REELS</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></div>
+          <div class="ph-play"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></div>
+          <div class="ph-title">聶永真與<br>孩子的<br>AI 共學</div>
+          <div class="ph-bot">@numeracylabtw</div>
+        </div>
+        <div class="card-body">
+          <div class="tags"><span class="tag">活動紀錄</span><span class="tag">Instagram</span></div>
+          <h3>創新科技時代下的美感實驗課！聶永真與孩子的AI共學</h3>
+          <p class="note">記錄設計師聶永真與孩子一起上課、以 AI 共學的美感實驗課。</p>
+          <span class="go">在 Instagram 觀看 ↗</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="f-brand">數感實驗室<span>NumeracyLab</span></p>
+      <p>臺師大第一間教育新創企業，致力於扭轉大眾對於數學的刻板印象，把數學變得生活又好玩，讓學習像呼吸一樣自然！</p>
+    </div>
+    <div class="links">
+      <a href="https://www.youtube.com/@NumeracyLab" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/numeracylabtw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>Instagram</a>
+      <a href="https://numeracylab.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9a15.6 15.6 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 8 8zm4 12a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6a15.6 15.6 0 0 0 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/></svg>官方網站</a>
+    </div>
+    <div class="copy">© 數感實驗室 NumeracyLab　國際數感教育股份有限公司</div>
+  </div>
+</footer>
+
+
+</body>
+</html>
